@@ -30,8 +30,10 @@ p10k-anim list
 
 Requires zsh 5.3+ and Powerlevel10k. A Nerd Font is not required.
 
+### Homebrew (macOS and Linux)
+
 ```zsh
-git clone https://github.com/YOUR_USER/p10k-anim ~/.zsh/p10k-anim
+brew install soccergee/tap/p10k-anim
 ```
 
 Then in `~/.p10k.zsh`, add `anim` to your prompt elements and source the plugin
@@ -46,12 +48,20 @@ typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
 
 # ... at the end of ~/.p10k.zsh
 P10K_ANIM_STYLE=spinner
-source ~/.zsh/p10k-anim/p10k-anim.plugin.zsh
+source "$(brew --prefix)/share/p10k-anim/p10k-anim.plugin.zsh"
 ```
 
-Open a new shell. Oh My Zsh users can instead clone into
-`$ZSH_CUSTOM/plugins/p10k-anim` and add `p10k-anim` to `plugins=(...)`, but the
-prompt element still needs adding in `~/.p10k.zsh`.
+### git
+
+```zsh
+git clone https://github.com/SoccerGee/p10k-anim ~/.zsh/p10k-anim
+```
+
+and source `~/.zsh/p10k-anim/p10k-anim.plugin.zsh` instead. Oh My Zsh users can
+clone into `$ZSH_CUSTOM/plugins/p10k-anim` and add `p10k-anim` to `plugins=(...)`,
+but the prompt element still needs adding in `~/.p10k.zsh`.
+
+Open a new shell.
 
 ### tmux
 
@@ -122,6 +132,16 @@ python3 scripts/render-gifs.py comet    # one style
 ```
 
 Requires Pillow and MesloLGS NF (glyphs it lacks fall back to system fonts).
+
+## Releasing
+
+```zsh
+./scripts/release.sh 0.2.0
+```
+
+Tags, creates the GitHub release, and updates the formula in
+[SoccerGee/homebrew-tap](https://github.com/SoccerGee/homebrew-tap) with the new
+tarball's SHA256.
 
 ## License
 

@@ -1,5 +1,5 @@
 # p10k-anim — an animated segment for Powerlevel10k.
-# https://github.com/YOUR_USER/p10k-anim
+# https://github.com/SoccerGee/p10k-anim
 #
 # Usage:
 #   source /path/to/p10k-anim.plugin.zsh          # after powerlevel10k is loaded
