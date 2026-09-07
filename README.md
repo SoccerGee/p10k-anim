@@ -5,17 +5,19 @@ Drop a living spinner, wave, comet, or Matrix rain into your zsh prompt. It only
 animates while the prompt is idle **and** your terminal or tmux pane has focus,
 so it costs nothing when you're not looking at it.
 
+![all styles](assets/showcase.gif)
+
 ## Styles
 
-| style     | what it looks like                          |
-|-----------|---------------------------------------------|
-| `spinner` | braille spinner sweeping cyan → magenta     |
-| `wave`    | rolling wave of block characters            |
-| `pulse`   | a single dot breathing in and out           |
-| `bounce`  | a ball bouncing side to side                |
-| `rain`    | Matrix-style falling glyphs                 |
-| `comet`   | a comet with a fading tail                  |
-| `dots`    | classic loading dots                        |
+| style     | what it looks like                          | preview |
+|-----------|---------------------------------------------|---------|
+| `spinner` | braille spinner sweeping cyan → magenta     | ![spinner](assets/spinner.gif) |
+| `wave`    | rolling wave of block characters            | ![wave](assets/wave.gif) |
+| `pulse`   | a single dot breathing in and out           | ![pulse](assets/pulse.gif) |
+| `bounce`  | a ball bouncing side to side                | ![bounce](assets/bounce.gif) |
+| `rain`    | Matrix-style falling glyphs                 | ![rain](assets/rain.gif) |
+| `comet`   | a comet with a fading tail                  | ![comet](assets/comet.gif) |
+| `dots`    | classic loading dots                        | ![dots](assets/dots.gif) |
 
 Switch live from any prompt:
 
@@ -108,6 +110,18 @@ shell exit, and dies from `SIGPIPE` if the shell is force-killed.
 - Dragging a mouse selection across the live prompt line can be interrupted by a redraw.
 - Redraws can repaint under Ctrl-R incremental search or a completion menu.
 - Session recordings (asciinema, `script`) grow large because the prompt is redrawn several times a second.
+
+## Regenerating the GIFs
+
+The previews are rendered straight from the plugin's style definitions, so they
+always match the code:
+
+```zsh
+python3 scripts/render-gifs.py          # all styles + showcase
+python3 scripts/render-gifs.py comet    # one style
+```
+
+Requires Pillow and MesloLGS NF (glyphs it lacks fall back to system fonts).
 
 ## License
 
