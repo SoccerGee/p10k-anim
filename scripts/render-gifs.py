@@ -120,31 +120,34 @@ def render_style(name, st, scale=2):
     frames_img[0].save(path, save_all=True, append_images=frames_img[1:], duration=dur, loop=0, optimize=False)
     return path, W, h + 16 * scale
 
-def render_showcase(styles, scale=2):
+def render_showcase(styles, scale=2, cols=1, out_name="showcase"):
     fnt = font(18 * scale); lab = font(14 * scale)
     pad, h, gap = 10 * scale, 34 * scale, 10 * scale
     label_w = 90 * scale
     names = list(styles)
     ticks = 40; fps = 10
-    W = label_w + int(fnt.getlength("M") * 6 + pad * 2) + int(h * 0.5) + 30 * scale
-    H = gap + len(names) * (h + gap)
+    rows = -(-len(names) // cols)
+    col_w = label_w + int(fnt.getlength("M") * 6 + pad * 2) + int(h * 0.5) + 30 * scale
+    W = col_w * cols
+    H = gap + rows * (h + gap)
     frames = []
     for t in range(ticks):
         im = Image.new("RGB", (W, H), TERM_BG); d = ImageDraw.Draw(im)
-        for r, name in enumerate(names):
-            st = styles[name]; y0 = gap + r * (h + gap)
+        for idx, name in enumerate(names):
+            r, c = idx % rows, idx // rows
+            st = styles[name]; y0 = gap + r * (h + gap); x_off = c * col_w
             # advance this style's own clock at its own fps relative to 10fps master
             i = int(t * st["fps"] / fps)
             bg = xterm256(st["bg"]); fg = xterm256(st["colors"][i % len(st["colors"])])
-            d.text((pad, y0 + h // 2), name, font=lab, fill=(160, 160, 180), anchor="lm")
+            d.text((x_off + pad, y0 + h // 2), name, font=lab, fill=(160, 160, 180), anchor="lm")
             cells = max(len(f) for f in st["frames"])
             seg_w = int(fnt.getlength("M") * cells + pad * 2)
-            x = label_w
+            x = x_off + label_w
             d.rectangle([x, y0, x + seg_w, y0 + h], fill=bg)
             d.polygon([(x + seg_w, y0), (x + seg_w + h // 2, y0 + h // 2), (x + seg_w, y0 + h)], fill=bg)
             draw_cells(d, x + pad, y0 + h // 2, st["frames"][i % len(st["frames"])], fnt, fg)
         frames.append(im.quantize(colors=128, method=Image.Quantize.FASTOCTREE))
-    path = os.path.join(OUT, "showcase.gif")
+    path = os.path.join(OUT, f"{out_name}.gif")
     frames[0].save(path, save_all=True, append_images=frames[1:], duration=int(1000 / fps), loop=0)
     return path
 
@@ -156,3 +159,4 @@ if __name__ == "__main__":
         p, w, h = render_style(n, styles[n]); print(f"{p}  {w}x{h}  {len(styles[n]['frames'])} frames @ {styles[n]['fps']}fps")
     if not sys.argv[1:]:
         print(render_showcase(styles))
+        print(render_showcase(styles, cols=2, out_name="showcase-wide"))
