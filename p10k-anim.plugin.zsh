@@ -134,7 +134,15 @@ function _p10k_anim_tick() {
   local junk; read -u $1 -k 1 junk
   while read -t 0 -u $1 -k 1 junk; do :; done   # drain backlog → one redraw
   (( _p10k_anim_i++ ))
-  zle && zle reset-prompt
+  zle || return
+  # reset-prompt erases the whole line (\e[J) and repaints it, RPROMPT last.
+  # Wrap it in synchronized output (DEC 2026) so the terminal paints the frame
+  # atomically; otherwise the right prompt visibly blinks every tick.
+  # zle -R flushes the redraw inside the block. Unsupported terminals ignore it.
+  print -n '\e[?2026h'
+  zle reset-prompt
+  zle -R
+  print -n '\e[?2026l'
 }
 function _p10k_anim_pause()  { (( _p10k_anim_pid )) && kill -STOP $_p10k_anim_pid 2>/dev/null }
 function _p10k_anim_resume() { (( _p10k_anim_pid && _p10k_anim_focused )) && kill -CONT $_p10k_anim_pid 2>/dev/null }
